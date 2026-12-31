@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>烬脉行者</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <div id="title-screen" class="overlay-screen">
+      <div class="title-card">
+        <p class="eyebrow">原创动作角色扮演</p>
+        <h1>烬脉行者</h1>
+        <p class="tagline">守住裂开的地脉。深入熔脉回廊，带回余烬。</p>
+        <div class="title-actions">
+          <button id="btn-new" class="btn primary">开始新的旅程</button>
+          <button id="btn-continue" class="btn" disabled>继续上次进度</button>
+        </div>
+        <ul class="title-help">
+          <li><kbd>WASD</kbd> / 右键 移动</li>
+          <li><kbd>左键</kbd> 攻击或拾取</li>
+          <li><kbd>1</kbd>–<kbd>4</kbd> 技能 · <kbd>Q</kbd> 药剂</li>
+          <li><kbd>I</kbd> 背包 · <kbd>C</kbd> 角色 · <kbd>G</kbd> 脉晶</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="bars">
+          <div class="bar hp"><div id="hp-fill"></div><span id="hp-text">生命</span></div>
+          <div class="bar mp"><div id="mp-fill"></div><span id="mp-text">灵息</span></div>
+          <div class="bar xp"><div id="xp-fill"></div><span id="xp-text">经验</span></div>
+        </div>
+        <div class="hud-meta">
+          <div id="place-label">守脉营地</div>
+          <div id="run-progress" class="muted"></div>
+        </div>
+        <div class="hud-stats">
+          <span id="level-label">等级 1</span>
+          <span id="gold-label">余烬币 0</span>
+          <span id="potion-label">药剂 3</span>
+        </div>
+      </div>
+
+      <div class="skillbar">
+        <button class="skill" data-skill="0"><kbd>1</kbd><span>裂刃</span><i class="cd"></i></button>
+        <button class="skill" data-skill="1"><kbd>2</kbd><span>横扫</span><i class="cd"></i></button>
+        <button class="skill" data-skill="2"><kbd>3</kbd><span>烬弹</span><i class="cd"></i></button>
+        <button class="skill" data-skill="3"><kbd>4</kbd><span>闪步</span><i class="cd"></i></button>
+        <button class="skill potion" id="btn-potion"><kbd>Q</kbd><span>药剂</span></button>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-inv" class="btn small">背包 I</button>
+        <button id="btn-char" class="btn small">角色 C</button>
+        <button id="btn-gem" class="btn small">脉晶 G</button>
+      </div>
+
+      <div id="combat-log" class="combat-log"></div>
+      <div id="hint" class="hint"></div>
+    </div>
+
+    <div id="panel-inv" class="panel hidden">
+      <header><h2>背包</h2><button class="close" data-close="panel-inv">×</button></header>
+      <p class="muted">左键装备。已装备物品会改变属性。</p>
+      <div id="equip-slots" class="equip-slots"></div>
+      <div id="inv-grid" class="inv-grid"></div>
+    </div>
+
+    <div id="panel-char" class="panel hidden">
+      <header><h2>角色</h2><button class="close" data-close="panel-char">×</button></header>
+      <div id="char-sheet"></div>
+    </div>
+
+    <div id="panel-gem" class="panel hidden">
+      <header><h2>脉晶工坊</h2><button class="close" data-close="panel-gem">×</button></header>
+      <p class="muted">三枚同阶同色脉晶可熔成更高一阶。镶入已装备物品的孔位后提升属性。</p>
+      <div id="gem-list" class="gem-list"></div>
+      <div class="gem-actions">
+        <button id="btn-fuse" class="btn primary">熔合选中脉晶</button>
+        <button id="btn-socket" class="btn">镶入已装备物品</button>
+      </div>
+      <p id="gem-msg" class="muted"></p>
+    </div>
+
+    <div id="modal" class="overlay-screen hidden">
+      <div class="title-card small">
+        <h2 id="modal-title"></h2>
+        <p id="modal-body"></p>
+        <div class="title-actions">
+          <button id="modal-ok" class="btn primary">继续</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
